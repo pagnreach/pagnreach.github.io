@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>🇨🇳 China Adventure 2027 | Reach & Muypor</title>
+  <style>
+    :root {
+      --primary: #d9383a;
+      --primary-light: #fff2f2;
+      --bg: #f5f6f8;
+      --card-bg: #ffffff;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --chengdu-color: #059669;
+      --chengdu-bg: #ecfdf5;
+      --chongqing-color: #ea580c;
+      --chongqing-bg: #fff7ed;
+      --zhangjiajie-color: #2563eb;
+      --zhangjiajie-bg: #eff6ff;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 90px;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #7f1d1d 100%);
+      color: white;
+      padding: 20px 16px 16px;
+      position: relative;
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .app-title { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+    .app-sub { font-size: 0.78rem; color: rgba(255,255,255,0.78); margin-top: 3px; }
+    .hub-back-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(255,255,255,0.14); color: white; text-decoration: none;
+      font-size: 0.72rem; font-weight: 700; padding: 6px 10px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.22); white-space: nowrap;
+    }
+    .mode-tabs {
+      display: flex; gap: 6px; margin-top: 14px;
+      background: rgba(0,0,0,0.28); padding: 4px; border-radius: 12px;
+    }
+    .mode-tab {
+      flex: 1; border: none; background: transparent; color: rgba(255,255,255,0.75);
+      font-size: 0.78rem; font-weight: 700; padding: 8px 6px; border-radius: 9px; cursor: pointer;
+    }
+    .mode-tab.active { background: white; color: #0f172a; box-shadow: var(--shadow-sm); }
+
+    .sticky-nav-bar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); padding: 10px 12px 8px;
+    }
+    .date-pills-row {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .date-pills-row::-webkit-scrollbar { display: none; }
+    .date-pill {
+      display: flex; flex-direction: column; align-items: center; min-width: 58px;
+      padding: 6px 8px; border-radius: 12px; border: 1px solid var(--border);
+      background: white; cursor: pointer; flex-shrink: 0;
+    }
+    .date-pill.active { background: #111827; color: white; border-color: #111827; }
+    .date-pill .p-num { font-size: 0.66rem; font-weight: 700; opacity: 0.7; }
+    .date-pill .p-date { font-size: 0.78rem; font-weight: 800; }
+    .date-pill .p-dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 3px; }
+    .date-pill.chengdu .p-dot { background: var(--chengdu-color); }
+    .date-pill.chongqing .p-dot { background: var(--chongqing-color); }
+    .date-pill.zhangjiajie .p-dot { background: var(--zhangjiajie-color); }
+
+    .date-nav-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 4px; gap: 8px;
+    }
+    .nav-day-selector { display: flex; align-items: center; gap: 6px; }
+    .nav-arrow {
+      width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border);
+      background: white; font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+    .current-date-title { font-size: 0.85rem; font-weight: 800; }
+    .depth-toggle-pill {
+      display: inline-flex; background: #f3f4f6; padding: 3px; border-radius: 10px;
+    }
+    .depth-btn {
+      border: none; background: transparent; padding: 4px 10px; border-radius: 8px;
+      font-size: 0.72rem; font-weight: 700; color: var(--text-muted); cursor: pointer;
+    }
+    .depth-btn.active { background: white; color: var(--text-main); box-shadow: var(--shadow-sm); }
+
+    main { max-width: 760px; margin: 0 auto; padding: 14px 12px; }
+    .day-container { display: none; }
+    .day-container.active { display: block; }
+
+    .day-hero {
+      background: white; border-radius: var(--radius); padding: 16px;
+      box-shadow: var(--shadow-sm); border: 1px solid var(--border); margin-bottom: 12px;
+    }
+    .hero-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .hero-day-tag {
+      font-size: 0.74rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    }
+    .hero-day-tag.chengdu { background: var(--chengdu-bg); color: var(--chengdu-color); border: 1px solid rgba(5,150,105,0.2); }
+    .hero-day-tag.chongqing { background: var(--chongqing-bg); color: var(--chongqing-color); border: 1px solid rgba(234,88,12,0.2); }
+    .hero-day-tag.zhangjiajie { background: var(--zhangjiajie-bg); color: var(--zhangjiajie-color); border: 1px solid rgba(37,99,235,0.2); }
+    .hero-heading { font-size: 1.08rem; font-weight: 800; line-height: 1.35; margin-bottom: 10px; }
+    .hero-meta-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .meta-badge {
+      font-size: 0.72rem; font-weight: 600; background: #f3f4f6; color: #374151;
+      padding: 4px 9px; border-radius: 8px;
+    }
+
+    .luggage-banner {
+      background: #fffbeb; border: 1px solid #fde68a; color: #78350f;
+      border-radius: 14px; padding: 12px 14px; font-size: 0.8rem; line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .section-box, .summary-card {
+      background: white; border-radius: var(--radius); padding: 15px;
+      border: 1px solid var(--border); box-shadow: var(--shadow-sm); margin-bottom: 12px;
+    }
+    .section-title, .summary-title {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.92rem; font-weight: 800; margin-bottom: 12px;
+    }
+
+    .summary-item {
+      display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px dashed #f1f5f9;
+      font-size: 0.82rem; align-items: flex-start;
+    }
+    .summary-item:last-of-type { border-bottom: none; }
+    .summary-time {
+      font-weight: 800; color: var(--primary); min-width: 72px; font-size: 0.76rem; flex-shrink: 0;
+    }
+    .summary-footer-box {
+      margin-top: 10px; padding: 10px 12px; background: #f8fafc;
+      border-radius: 12px; font-size: 0.77rem; line-height: 1.5;
+    }
+    .btn-expand-details {
+      width: 100%; margin-top: 10px; padding: 10px; border-radius: 12px;
+      border: 1px solid #cbd5e1; background: #f8fafc; font-size: 0.78rem;
+      font-weight: 700; color: #0f172a; cursor: pointer;
+    }
+
+    body.mode-summary .detail-section { display: none; }
+    body.mode-detailed .summary-card { display: none; }
+
+    .hotel-info-row { display: flex; gap: 12px; align-items: flex-start; }
+    .hotel-icon { font-size: 1.5rem; }
+    .hotel-name { font-weight: 800; font-size: 0.94rem; }
+    .hotel-sub { font-size: 0.75rem; color: var(--primary); font-weight: 700; margin: 2px 0 4px; }
+    .hotel-addr { font-size: 0.79rem; color: #374151; line-height: 1.45; }
+    .hotel-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .hotel-action-btn {
+      display: inline-flex; align-items: center; gap: 4px; padding: 6px 11px;
+      border-radius: 9px; font-size: 0.74rem; font-weight: 700; text-decoration: none;
+    }
+    .map-btn { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .tel-btn { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .taxi-flashcard {
+      margin-top: 12px; padding: 10px 12px; background: #fefce8;
+      border: 1px dashed #eab308; border-radius: 12px;
+    }
+    .taxi-label { font-size: 0.7rem; font-weight: 800; color: #854d0e; margin-bottom: 3px; }
+    .taxi-text { font-size: 0.88rem; font-weight: 800; color: #111827; }
+
+    .timeline { position: relative; padding-left: 18px; border-left: 2px solid #e5e7eb; }
+    .t-item { position: relative; margin-bottom: 18px; }
+    .t-item:last-child { margin-bottom: 0; }
+    .t-dot {
+      position: absolute; left: -24px; top: 4px; width: 10px; height: 10px;
+      border-radius: 50%; background: var(--primary); border: 2px solid white;
+      box-shadow: 0 0 0 2px #fee2e2;
+    }
+    .t-time-badge { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); margin-bottom: 2px; }
+    .t-title { font-size: 0.92rem; font-weight: 800; margin-bottom: 5px; }
+    .t-desc { font-size: 0.82rem; color: #374151; line-height: 1.5; }
+    .t-tip {
+      margin-top: 7px; padding: 8px 10px; background: #f8fafc;
+      border-left: 3px solid #3b82f6; border-radius: 6px; font-size: 0.77rem; color: #1e3a8a;
+    }
+
+    .map-tag-btn {
+      display: inline-block; margin-left: 4px; padding: 2px 7px; border-radius: 999px;
+      background: #eff6ff; color: #1d4ed8; font-size: 0.7rem; font-weight: 700;
+      text-decoration: none; border: 1px solid #dbeafe; vertical-align: middle;
+    }
+
+    .food-block-wrap { margin-top: 10px; }
+    .crawl-banner {
+      font-size: 0.74rem; font-weight: 700; padding: 7px 10px; border-radius: 10px;
+      background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; margin-bottom: 8px;
+    }
+    .meal-rec-card {
+      background: #fafafa; border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 12px; margin-bottom: 8px; font-size: 0.8rem;
+    }
+    .meal-rec-card.theme-coffee { background: #fffbeb; border-color: #fde68a; }
+    .meal-rec-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .meal-rec-badge {
+      font-size: 0.69rem; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      background: #fee2e2; color: #991b1b;
+    }
+    .meal-rec-badge.theme-coffee { background: #fef3c7; color: #92400e; }
+    .meal-rec-name { font-weight: 800; font-size: 0.88rem; margin-bottom: 4px; }
+    .rec-jp { font-weight: 500; color: var(--text-muted); font-size: 0.78rem; }
+    .meal-rec-dish, .meal-rec-pacing, .meal-rec-vibe { margin-top: 3px; line-height: 1.45; color: #374151; }
+    .meal-rec-alt {
+      margin-top: 7px; padding-top: 6px; border-top: 1px dashed #e5e7eb;
+      font-size: 0.76rem; color: #4b5563;
+    }
+
+    .all-days-card {
+      background: white; border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px 14px; margin-bottom: 10px; cursor: pointer; box-shadow: var(--shadow-sm);
+    }
+    .budget-table { width: 100%; border-collapse: collapse; font-size: 0.79rem; }
+    .budget-table th, .budget-table td {
+      padding: 8px 6px; border-bottom: 1px solid #f1f5f9; text-align: left;
+    }
+    .budget-table th { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; }
+    .check-item {
+      display: flex; gap: 10px; align-items: flex-start; padding: 9px 0;
+      border-bottom: 1px solid #f1f5f9; font-size: 0.81rem; cursor: pointer;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input { margin-top: 3px; width: 16px; height: 16px; }
+  </style>
+</head>
+<body class="mode-detailed">
+
+  <header class="app-header">
+    <div class="header-top">
+      <div>
+        <div class="app-title">🇨🇳 China Adventure & Food 2027</div>
+        <div class="app-sub">Reach & Muypor • 10 Days • Chengdu ➔ Chongqing ➔ Zhangjiajie (No Shanghai)</div>
+      </div>
+      <a class="hub-back-btn" href="../">🏠 Hub</a>
+    </div>
+    <div class="mode-tabs">
+      <button class="mode-tab active" id="tab-daily" onclick="switchMode('daily')">📅 Day Focus</button>
+      <button class="mode-tab" id="tab-all" onclick="switchMode('all')">🗺️ All 10 Days</button>
+      <button class="mode-tab" id="tab-budget" onclick="switchMode('budget')">💳 Pay &amp; Prep</button>
+    </div>
+  </header>
+
+  <nav class="sticky-nav-bar" id="sticky-nav-bar">
+    <div class="date-pills-row">
+      
+        <button class="date-pill chengdu active" id="pill-0" onclick="selectDay(0)">
+          <span class="p-num">D1</span>
+          <span class="p-date">Che</span>
+          <span class="p-dot"></span>
+        </button>
+      
+        <button class="date-pill chengdu " id="pill-1" onclick="selectDay(1)">
+          <span class="p-num">D2</span>
+          <span class="p-date">Che</span>
+          <span class="p-dot"></span>
+        </button>
+      
+        <button class="date-pill chengdu " id="pill-2" onclick="selectDay(2)">
+          <span class="p-num">D3</span>
+          <span class="p-date">Che</span>
+          <span class="p-dot"></span>
+        </button>
+      
+        <button class="date-pill chongqing " id="pill-3" onclick="selectDay(3)">
+          <span class="p-num">D4</span>
+          <span class="p-date">Cho</span>
+          <span class="p-dot"></span>
+        </button>
+      
+        <button class="date-pill chongqing " id="pill-4" onclick="selectDay(4)">
+          <span class="p-num">D5</span>
+          <span class="p-date">Cho</span>
+          <span class="p-dot"></span>
+        </button>
+      
+        <button class="date-pill chongqing " id="pill-5" onclick="selectDay(5)">
+          <span class="p-num">D6</span>
+          <span class="p-date">Cho</span>
+          <span class="p-dot"></span>
+        </button>
+      
+        <button class="date-pill zhangjiajie " id="pill-6" onclick="selectDay(6)">
+          <span class="p-num">D7</span>
+          <span class="p-date">Zha</span>
+          <span class="p-dot"></span>
+        </button>
+      
+        <button class="date-pill zhangjiajie " id="pill-7" onclick="selectDay(7)">
+          <span class="p-num">D8</span>
+          <span class="p-date">Zha</span>
+          <span class="p-dot"></span>
+        </button>
+      
+        <button class="date-pill zhangjiajie " id="pill-8" onclick="selectDay(8)">
+          <span class="p-num">D9</span>
+          <span class="p-date">Zha</span>
+          <span class="p-dot"></span>
+        </button>
+      
+        <button class="date-pill zhangjiajie " id="pill-9" onclick="selectDay(9)">
+          <span class="p-num">D10</span>
+          <span class="p-date">Dep</span>
+          <span class="p-dot"></span>
+        </button>
+      
+    </div>
+    <div class="date-nav-bar">
+      <div class="nav-day-selector">
+        <button class="nav-arrow" id="btn-prev-day" onclick="changeDay(-1)">‹</button>
+        <span class="current-date-title" id="nav-display-title">Day 1: Chengdu</span>
+        <button class="nav-arrow" id="btn-next-day" onclick="changeDay(1)">›</button>
+      </div>
+      <div class="depth-toggle-pill">
+        <button class="depth-btn" id="btn-depth-summary" onclick="setDepthMode('summary')">⚡ Summary</button>
+        <button class="depth-btn active" id="btn-depth-detail" onclick="setDepthMode('detailed')">📖 Detailed</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div id="daily-focus-view">
+      
+        <div class="day-container active" id="day-view-0">
+          <div class="day-hero">
+            <div class="hero-top-row">
+              <span class="hero-day-tag chengdu">Day 1 • Chengdu Arrival</span>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Chengdu</span>
+            </div>
+            <div class="hero-heading">Arrive Chengdu ➔ Taikoo Li Luxury Walk & First Sichuan Hotpot</div>
+            <div class="hero-meta-badges">
+              <span class="meta-badge">🌡️ 14°C–20°C • Spring/Autumn Ideal</span>
+              <span class="meta-badge">👟 10,500 steps • Easy pace</span>
+              <span class="meta-badge">🥢 2 Food &amp; Coffee Stops</span>
+            </div>
+          </div>
+
+          <div class="luggage-banner">🧳 <strong>Arrival Smoothness:</strong> Land at Chengdu Tianfu (TFU) ➔ book <strong>Didi Premier (专车)</strong> inside Alipay (~50 min, ~¥180) straight to Taikoo Li hotel lobby. Zero subway stair hauling!</div>
+
+          <div class="summary-card">
+            <div class="summary-title">
+              <span>⚡ Today at a Glance</span>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Day 1</span>
+            </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">Afternoon</span>
+                <span class="summary-text">Check in Taikoo Li ➔ % Arabica & luxury courtyard stroll <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Sino-Ocean%20Taikoo%20Li%20Chengdu" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">06:00 PM</span>
+                <span class="summary-text">IFS Giant Climbing Panda rooftop photo + Chunxi Road <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Chengdu%20IFS" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">07:30 PM</span>
+                <span class="summary-text">Split-pot Sichuan Hotpot (mild tomato/bone + mala) at Xiaolongkan / Shujiuxiang <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Taikoo%20Li%20Chengdu%20Hotpot" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+            <div class="summary-footer-box">
+              <div><strong>🏨 Hotel:</strong> The Temple House (or Niccolo Chengdu IFS) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=The%20Temple%20House%20Chengdu%20Taikoo%20Li" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+              <div style="margin-top:4px;"><strong>☕ Coffee:</strong> % Arabica Taikoo Li (or Manner Coffee)</div>
+              <div style="margin-top:4px;"><strong>🥢 Food:</strong> Shujiuxiang / Xiaolongkan Hotpot (Taikoo Li)</div>
+            </div>
+            <button class="btn-expand-details" onclick="setDepthMode('detailed')">📖 Open Full Schedule &amp; Chinese Taxi Cards ▾</button>
+          </div>
+
+          <div class="section-box detail-section">
+            <div class="section-title"><span>🏨 Basecamp &amp; Chinese Taxi Card</span></div>
+            <div class="hotel-info-row">
+              <div class="hotel-icon">🏨</div>
+              <div style="flex:1;">
+                <div class="hotel-name">The Temple House (or Niccolo Chengdu IFS)</div>
+                <div class="hotel-sub">Days 1–3 • 3 Nights • Taikoo Li Luxury Base</div>
+                <div class="hotel-addr">81 Bitieshi Street, Jinjiang District, Chengdu 610021<br><span style="color:var(--text-muted); font-size:0.77rem;">Direct walk into Taikoo Li & Chunxi Road Metro (Lines 2 & 3)</span></div>
+                <div class="hotel-actions">
+                  <a class="hotel-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=The%20Temple%20House%20Chengdu%20Taikoo%20Li" target="_blank" rel="noopener">🧭 Open in Maps ↗</a>
+                  <a class="hotel-action-btn tel-btn" href="tel:+862866369999">📞 +86-28-6636-9999</a>
+                </div>
+              </div>
+            </div>
+            <div class="taxi-flashcard">
+              <div class="taxi-label">🚕 Show Didi / Taxi Driver:</div>
+              <div class="taxi-text">「请带我去：成都市锦江区笔帖式街81号（博舍酒店 / 太古里）」</div>
+            </div>
+          </div>
+
+          <div class="section-box detail-section">
+            <div class="section-title"><span>⏱️ Step-by-Step Schedule</span></div>
+            <div class="timeline">
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">02:00 PM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Flight & Arrival</span></div>
+                  <div class="t-title">Land at Chengdu Tianfu (TFU) ➔ Didi to Taikoo Li <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Chengdu%20Tianfu%20International%20Airport" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Clear immigration, activate Hong Kong/China roaming eSIM (keeps Google Maps, Telegram & Instagram working natively), and call a Didi Premier straight to The Temple House / Niccolo.</div>
+                  <div class="t-tip">💡 Open Alipay ➔ Didi Travel mini-program. No Chinese phone number needed!</div>
+                  
+                </div>
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">04:00 PM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Coffee & Walk</span></div>
+                  <div class="t-title">Taikoo Li Open-Air Luxury Courtyards & % Arabica <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Sino-Ocean%20Taikoo%20Li%20Chengdu" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Historic Qing-dynasty Daci Temple surrounded by sleek glass luxury boutiques, watch shops, and independent cafes.</div>
+                  
+                  <div class="food-block-wrap">
+      <div class="meal-rec-card theme-coffee">
+        <div class="meal-rec-header">
+          <span class="meal-rec-badge theme-coffee">☕ Afternoon Pick-Me-Up</span>
+          <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Taikoo%20Li%20Chengdu" target="_blank" rel="noopener">📍 Maps ↗</a>
+        </div>
+        <div class="meal-rec-name">% Arabica Taikoo Li (or Manner Coffee) <span class="rec-jp">(% Arabica 成都太古里店)</span></div>
+        <div class="meal-rec-dish">🥢 <strong>Order:</strong> Iced Kyoto Latte or Double Espresso Americano + local pastry</div>
+        <div class="meal-rec-pacing">👫 <strong>Pacing:</strong> Light sip before dinner so you save appetite for hotpot.</div>
+        <div class="meal-rec-vibe">✨ <em>Open courtyard seating right beside Daci Temple — best people-watching in Chengdu.</em></div>
+        
+          <div class="meal-rec-alt">
+            <span><strong>🛍️ Next Door:</strong> Chengdu IFS Giant Climbing Panda Rooftop (7F)</span>
+            <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Chengdu%20IFS" target="_blank" rel="noopener">📍 Maps ↗</a>
+          </div>
+        
+      </div>
+    </div>
+                </div>
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">07:30 PM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Dinner</span></div>
+                  <div class="t-title">Authentic Chengdu Split-Pot Hotpot <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Taikoo%20Li%20Chengdu" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Order a Yuanyang (half spicy beef tallow, half mild mushroom/tomato broth) so you control the heat level while tasting authentic Chengdu flavors.</div>
+                  
+                  <div class="food-block-wrap">
+      <div class="meal-rec-card theme-savory">
+        <div class="meal-rec-header">
+          <span class="meal-rec-badge theme-savory">🍲 Signature Dinner</span>
+          <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Chunxi%20Road%20Chengdu" target="_blank" rel="noopener">📍 Maps ↗</a>
+        </div>
+        <div class="meal-rec-name">Shujiuxiang / Xiaolongkan Hotpot (Taikoo Li) <span class="rec-jp">(蜀九香火锅 / 小龙坎)</span></div>
+        <div class="meal-rec-dish">🥢 <strong>Order:</strong> Yuanyang Split Pot, Wagyu/sliced beef, shrimp paste, duck blood, winter melon, iced brown sugar jelly (Bingfen)</div>
+        <div class="meal-rec-pacing">👫 <strong>Pacing:</strong> Always order iced Bingfen (冰粉) to cool the Sichuan peppercorn tingle!</div>
+        <div class="meal-rec-vibe">✨ <em>Dip everything in sesame oil + minced garlic + oyster sauce — the secret to zero stomach burn.</em></div>
+        
+      </div>
+    </div>
+                </div>
+              
+            </div>
+          </div>
+        </div>
+        
+        <div class="day-container " id="day-view-1">
+          <div class="day-hero">
+            <div class="hero-top-row">
+              <span class="hero-day-tag chengdu">Day 2 • Pandas & Tea</span>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Chengdu</span>
+            </div>
+            <div class="hero-heading">Early AM Giant Pandas ➔ People's Park Tea ➔ Yulin Road Night Crawl</div>
+            <div class="hero-meta-badges">
+              <span class="meta-badge">🌡️ 14°C–21°C • Morning Park Walk</span>
+              <span class="meta-badge">👟 15,000 steps • Cushioned sneakers</span>
+              <span class="meta-badge">🥢 2 Food &amp; Coffee Stops</span>
+            </div>
+          </div>
+
+          
+
+          <div class="summary-card">
+            <div class="summary-title">
+              <span>⚡ Today at a Glance</span>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Day 2</span>
+            </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">07:30 AM</span>
+                <span class="summary-text">Chengdu Panda Base (South Gate early entry = active pandas!) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Chengdu%20Research%20Base%20of%20Giant%20Panda%20Breeding" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">01:30 PM</span>
+                <span class="summary-text">Heming Tea House at People's Park (covered-bowl tea + ear cleaning) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Heming%20Teahouse%20Peoples%20Park%20Chengdu" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">06:30 PM</span>
+                <span class="summary-text">Kuanzhai Alley stroll ➔ Yulin Road local bistro & snack crawl <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Yulin%20Road%20Chengdu" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+            <div class="summary-footer-box">
+              <div><strong>🏨 Hotel:</strong> The Temple House (or Niccolo Chengdu IFS) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=The%20Temple%20House%20Chengdu%20Taikoo%20Li" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+              
+              <div style="margin-top:4px;"><strong>🥢 Food:</strong> Zhong Shuijiao / Chen Mapo Tofu ➔ Yulin Chuan Chuan Xiang + Cold Pot Skewers</div>
+            </div>
+            <button class="btn-expand-details" onclick="setDepthMode('detailed')">📖 Open Full Schedule &amp; Chinese Taxi Cards ▾</button>
+          </div>
+
+          <div class="section-box detail-section">
+            <div class="section-title"><span>🏨 Basecamp &amp; Chinese Taxi Card</span></div>
+            <div class="hotel-info-row">
+              <div class="hotel-icon">🏨</div>
+              <div style="flex:1;">
+                <div class="hotel-name">The Temple House (or Niccolo Chengdu IFS)</div>
+                <div class="hotel-sub">Days 1–3 • 3 Nights • Taikoo Li Luxury Base</div>
+                <div class="hotel-addr">81 Bitieshi Street, Jinjiang District, Chengdu 610021<br><span style="color:var(--text-muted); font-size:0.77rem;">Direct walk into Taikoo Li & Chunxi Road Metro (Lines 2 & 3)</span></div>
+                <div class="hotel-actions">
+                  <a class="hotel-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=The%20Temple%20House%20Chengdu%20Taikoo%20Li" target="_blank" rel="noopener">🧭 Open in Maps ↗</a>
+                  <a class="hotel-action-btn tel-btn" href="tel:+862866369999">📞 +86-28-6636-9999</a>
+                </div>
+              </div>
+            </div>
+            <div class="taxi-flashcard">
+              <div class="taxi-label">🚕 Show Didi / Taxi Driver:</div>
+              <div class="taxi-text">「请带我去：成都市锦江区笔帖式街81号（博舍酒店 / 太古里）」</div>
+            </div>
+          </div>
+
+          <div class="section-box detail-section">
+            <div class="section-title"><span>⏱️ Step-by-Step Schedule</span></div>
+            <div class="timeline">
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">07:30 AM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Highlight</span></div>
+                  <div class="t-title">Chengdu Research Base of Giant Panda Breeding <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Chengdu%20Research%20Base%20of%20Giant%20Panda%20Breeding" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Pandas sleep after 10:30 AM! Arrive right at opening (7:30 AM) via Didi (~30 min). Head straight to the Sunshine & Moon Nursery houses + Red Panda zone.</div>
+                  <div class="t-tip">🎟️ Book entry ticket on Trip.com / WeChat 7 days prior with passport number. Take the internal electric shuttle up the hill.</div>
+                  
+                </div>
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">12:30 PM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Lunch</span></div>
+                  <div class="t-title">Classic Chengdu Dumplings & Dandan Noodles <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Kuanzhai%20Alley%20Chengdu" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Light, punchy lunch near Kuanzhai Alley before your afternoon tea session.</div>
+                  
+                  <div class="food-block-wrap">
+      <div class="meal-rec-card theme-savory">
+        <div class="meal-rec-header">
+          <span class="meal-rec-badge theme-savory">🥟 Michelin Bib Gourmand</span>
+          <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Kuanzhai%20Alley%20Chengdu" target="_blank" rel="noopener">📍 Maps ↗</a>
+        </div>
+        <div class="meal-rec-name">Zhong Shuijiao / Chen Mapo Tofu <span class="rec-jp">(钟水饺 / 陈麻婆豆腐)</span></div>
+        <div class="meal-rec-dish">🥢 <strong>Order:</strong> Sweet-chili pork dumplings (Zhong Shuijiao), Mapo Tofu, Dandan Noodles</div>
+        <div class="meal-rec-pacing">👫 <strong>Pacing:</strong> Share 1 bowl each — fast, delicious, and leaves room for tea snacks.</div>
+        <div class="meal-rec-vibe">✨ <em>Zhong Shuijiao uses a sweet aromatic red oil that isn't overwhelmingly spicy.</em></div>
+        
+      </div>
+    </div>
+                </div>
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">02:00 PM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Culture</span></div>
+                  <div class="t-title">Heming Tea House (People's Park) + Kuanzhai Alley <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Heming%20Teahouse%20Peoples%20Park%20Chengdu" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Sit by the lotus pond in bamboo armchairs sipping Jasmine Gaiwan tea while locals play Mahjong. Try traditional Chengdu ear-cleaning if you're brave!</div>
+                  <div class="t-tip">☕ Walk 12 mins afterwards to Kuanzhai Alley (Wide & Narrow Alleys) for boutique shops and architectural photos.</div>
+                  
+                </div>
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">07:00 PM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Dinner</span></div>
+                  <div class="t-title">Yulin Road Evening Grazing & Craft Cocktails <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Yulin%20Road%20Chengdu" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Chengdu's coolest local food & nightlife neighborhood — way less touristy than Jinli.</div>
+                  
+                  <div class="food-block-wrap">
+      <div class="meal-rec-card theme-savory">
+        <div class="meal-rec-header">
+          <span class="meal-rec-badge theme-savory">🍢 Local Favorite</span>
+          <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Yulin%20Road%20Chengdu" target="_blank" rel="noopener">📍 Maps ↗</a>
+        </div>
+        <div class="meal-rec-name">Yulin Chuan Chuan Xiang + Cold Pot Skewers <span class="rec-jp">(玉林串串香)</span></div>
+        <div class="meal-rec-dish">🥢 <strong>Order:</strong> Pick your own beef, lotus root, quail eggs & mushrooms on bamboo sticks</div>
+        <div class="meal-rec-pacing">👫 <strong>Pacing:</strong> Grab a few skewers at a time, finish with sweet fermented rice balls.</div>
+        <div class="meal-rec-vibe">✨ <em>Afterwards, grab a cocktail at one of Yulin's hidden speakeasies along Yulin West Road.</em></div>
+        
+      </div>
+    </div>
+                </div>
+              
+            </div>
+          </div>
+        </div>
+        
+        <div class="day-container " id="day-view-2">
+          <div class="day-hero">
+            <div class="hero-top-row">
+              <span class="hero-day-tag chengdu">Day 3 • Bronzes & Opera</span>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Chengdu</span>
+            </div>
+            <div class="hero-heading">Sanxingdui 3,000-Year Bronze Museum ➔ Afternoon Cafe ➔ Sichuan Opera</div>
+            <div class="hero-meta-badges">
+              <span class="meta-badge">🌡️ 14°C–20°C • Indoor + Courtyard</span>
+              <span class="meta-badge">👟 11,500 steps • Relaxed pace</span>
+              <span class="meta-badge">🥢 1 Food &amp; Coffee Stops</span>
+            </div>
+          </div>
+
+          
+
+          <div class="summary-card">
+            <div class="summary-title">
+              <span>⚡ Today at a Glance</span>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Day 3</span>
+            </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">09:30 AM</span>
+                <span class="summary-text">Sanxingdui Museum (alien-like 3,000-year-old gold & bronze masks) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Sanxingdui%20Museum%20Guanghan" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">03:30 PM</span>
+                <span class="summary-text">Return to Chengdu ➔ Wenshu Monastery street snacks & coffee <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Wenshu%20Monastery%20Chengdu" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">08:00 PM</span>
+                <span class="summary-text">Shufeng Yayun Sichuan Opera (Face-Changing + Tea) + late BBQ <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Shufeng%20Yayun%20Sichuan%20Opera%20House" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+            <div class="summary-footer-box">
+              <div><strong>🏨 Hotel:</strong> The Temple House (or Niccolo Chengdu IFS) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=The%20Temple%20House%20Chengdu%20Taikoo%20Li" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+              <div style="margin-top:4px;"><strong>☕ Coffee:</strong> Wenshu Red Wall Street + Dongjiao Memory Cafes</div>
+              
+            </div>
+            <button class="btn-expand-details" onclick="setDepthMode('detailed')">📖 Open Full Schedule &amp; Chinese Taxi Cards ▾</button>
+          </div>
+
+          <div class="section-box detail-section">
+            <div class="section-title"><span>🏨 Basecamp &amp; Chinese Taxi Card</span></div>
+            <div class="hotel-info-row">
+              <div class="hotel-icon">🏨</div>
+              <div style="flex:1;">
+                <div class="hotel-name">The Temple House (or Niccolo Chengdu IFS)</div>
+                <div class="hotel-sub">Days 1–3 • 3 Nights • Taikoo Li Luxury Base</div>
+                <div class="hotel-addr">81 Bitieshi Street, Jinjiang District, Chengdu 610021<br><span style="color:var(--text-muted); font-size:0.77rem;">Direct walk into Taikoo Li & Chunxi Road Metro (Lines 2 & 3)</span></div>
+                <div class="hotel-actions">
+                  <a class="hotel-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=The%20Temple%20House%20Chengdu%20Taikoo%20Li" target="_blank" rel="noopener">🧭 Open in Maps ↗</a>
+                  <a class="hotel-action-btn tel-btn" href="tel:+862866369999">📞 +86-28-6636-9999</a>
+                </div>
+              </div>
+            </div>
+            <div class="taxi-flashcard">
+              <div class="taxi-label">🚕 Show Didi / Taxi Driver:</div>
+              <div class="taxi-text">「请带我去：成都市锦江区笔帖式街81号（博舍酒店 / 太古里）」</div>
+            </div>
+          </div>
+
+          <div class="section-box detail-section">
+            <div class="section-title"><span>⏱️ Step-by-Step Schedule</span></div>
+            <div class="timeline">
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">09:00 AM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Highlight</span></div>
+                  <div class="t-title">Sanxingdui Museum (3,000-Year Shu Civilization) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Sanxingdui%20Museum%20Guanghan" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">One of China's most mind-blowing museums — massive bronze masks with protruding eyes, golden scepters, and sacred trees that look almost sci-fi.</div>
+                  <div class="t-tip">🚆 Take a 18-min bullet train from Chengdu East to Guanghan North + 15-min Didi (or direct 50-min Didi). Book museum tickets 5 days ahead!</div>
+                  
+                </div>
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">03:30 PM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Coffee & Walk</span></div>
+                  <div class="t-title">Wenshu Monastery Red Wall & Dongjiao Memory <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Wenshu%20Monastery%20Chengdu" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Quiet red-walled Buddhist temple courtyard surrounded by famous pastry shops (Gongting Gaodian) and hipster warehouse cafes at Dongjiao Memory.</div>
+                  
+                  <div class="food-block-wrap">
+      <div class="meal-rec-card theme-coffee">
+        <div class="meal-rec-header">
+          <span class="meal-rec-badge theme-coffee">🍰 Snack & Coffee</span>
+          <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Dongjiao%20Memory%20Chengdu" target="_blank" rel="noopener">📍 Maps ↗</a>
+        </div>
+        <div class="meal-rec-name">Wenshu Red Wall Street + Dongjiao Memory Cafes <span class="rec-jp">(文殊院 / 东郊记忆)</span></div>
+        <div class="meal-rec-dish">🥢 <strong>Order:</strong> Crispy walnut cakes, sweet glutinous rice cakes (Sandapao), dirty oat latte</div>
+        <div class="meal-rec-pacing">👫 <strong>Pacing:</strong> Light afternoon snack before the evening opera.</div>
+        <div class="meal-rec-vibe">✨ <em>Dongjiao Memory is Chengdu's trendy industrial arts complex — great for vintage fashion & photos.</em></div>
+        
+      </div>
+    </div>
+                </div>
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">08:00 PM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Show & Dinner</span></div>
+                  <div class="t-title">Shufeng Yayun Sichuan Opera (Bian Lian Face-Changing) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Shufeng%20Yayun%20Sichuan%20Opera%20House" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">60-minute highlight show featuring fire-spitting, shadow puppets, and lightning-fast silk mask Face-Changing right in front of your seat.</div>
+                  <div class="t-tip">🎟️ Book VIP front-row seats via Trip.com. Follow with late-night Sichuan roasted skewers near Taikoo Li.</div>
+                  
+                </div>
+              
+            </div>
+          </div>
+        </div>
+        
+        <div class="day-container " id="day-view-3">
+          <div class="day-hero">
+            <div class="hero-top-row">
+              <span class="hero-day-tag chongqing">Day 4 • Cyberpunk Arrival</span>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Chongqing</span>
+            </div>
+            <div class="hero-heading">Bullet Train to Chongqing ➔ Raffles City ➔ Hongyadong Cyberpunk Night</div>
+            <div class="hero-meta-badges">
+              <span class="meta-badge">🌡️ 15°C–22°C • Neon Riverfront</span>
+              <span class="meta-badge">👟 13,000 steps • Stairs & escalators</span>
+              <span class="meta-badge">🥢 1 Food &amp; Coffee Stops</span>
+            </div>
+          </div>
+
+          <div class="luggage-banner">🚅 <strong>Bullet Train Transfer:</strong> Chengdu East (成都东) ➔ Chongqing North/West (~1 hr 20 min). Book Business or First Class on Trip.com using your passport (no paper ticket needed — scan passport at gate!).</div>
+
+          <div class="summary-card">
+            <div class="summary-title">
+              <span>⚡ Today at a Glance</span>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Day 4</span>
+            </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">10:30 AM</span>
+                <span class="summary-text">High-speed rail Chengdu ➔ Chongqing (~1h 20m) & hotel drop-off <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Chongqing%20North%20Railway%20Station" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">03:00 PM</span>
+                <span class="summary-text">Raffles City Crystal Skywalk + Bayi Hao Food Street grazing <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Raffles%20City%20Chongqing" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">07:30 PM</span>
+                <span class="summary-text">Hongyadong 11F ➔ 1F neon cliffs + Qiansimen Bridge skyline shot <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Hongyadong%20Chongqing" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+            <div class="summary-footer-box">
+              <div><strong>🏨 Hotel:</strong> Regent Chongqing (or Niccolo Chongqing IFS) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Regent%20Chongqing%20Jiangbeizui" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+              
+              <div style="margin-top:4px;"><strong>🥢 Food:</strong> Bayi Hao Food Street (Jiefangbei)</div>
+            </div>
+            <button class="btn-expand-details" onclick="setDepthMode('detailed')">📖 Open Full Schedule &amp; Chinese Taxi Cards ▾</button>
+          </div>
+
+          <div class="section-box detail-section">
+            <div class="section-title"><span>🏨 Basecamp &amp; Chinese Taxi Card</span></div>
+            <div class="hotel-info-row">
+              <div class="hotel-icon">🏨</div>
+              <div style="flex:1;">
+                <div class="hotel-name">Regent Chongqing (or Niccolo Chongqing IFS)</div>
+                <div class="hotel-sub">Days 4–6 • 3 Nights • River Skyline Base</div>
+                <div class="hotel-addr">66 Jinshamen Road, Jiangbeizui CBD, Jiangbei District, Chongqing<br><span style="color:var(--text-muted); font-size:0.77rem;">10-min Didi across Qiansimen Bridge to Jiefangbei & Hongyadong</span></div>
+                <div class="hotel-actions">
+                  <a class="hotel-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Regent%20Chongqing%20Jiangbeizui" target="_blank" rel="noopener">🧭 Open in Maps ↗</a>
+                  <a class="hotel-action-btn tel-btn" href="tel:+862389088888">📞 +86-23-8908-8888</a>
+                </div>
+              </div>
+            </div>
+            <div class="taxi-flashcard">
+              <div class="taxi-label">🚕 Show Didi / Taxi Driver:</div>
+              <div class="taxi-text">「请带我去：重庆市江北区江北嘴金沙门路66号（重庆丽晶酒店）」</div>
+            </div>
+          </div>
+
+          <div class="section-box detail-section">
+            <div class="section-title"><span>⏱️ Step-by-Step Schedule</span></div>
+            <div class="timeline">
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">10:30 AM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Transit</span></div>
+                  <div class="t-title">High-Speed Rail: Chengdu East ➔ Chongqing <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Chengdu%20East%20Railway%20Station" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Smooth 300 km/h G-train ride. Arrive around noon and take a 15-min Didi to Regent Chongqing / Jiangbeizui.</div>
+                  <div class="t-tip">🛂 Bring physical passports for automated e-gates at Chinese train stations.</div>
+                  
+                </div>
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">03:00 PM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Highlight</span></div>
+                  <div class="t-title">Raffles City Exploration Deck & Jiefangbei Food Street <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Raffles%20City%20Chongqing" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Walk the glass-bottom Exploration Deck 250m above the Yangtze & Jialing river confluence, then hit Bayi Hao Food Street for snacks.</div>
+                  
+                  <div class="food-block-wrap">
+      <div class="meal-rec-card theme-savory">
+        <div class="meal-rec-header">
+          <span class="meal-rec-badge theme-savory">🍜 Street Grazing</span>
+          <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Jiefangbei%20Pedestrian%20Street%20Chongqing" target="_blank" rel="noopener">📍 Maps ↗</a>
+        </div>
+        <div class="meal-rec-name">Bayi Hao Food Street (Jiefangbei) <span class="rec-jp">(八一路好吃街)</span></div>
+        <div class="meal-rec-dish">🥢 <strong>Order:</strong> Hot & Sour Glass Noodles (Suanlafen), Rose Ice Jelly, Roasted Brain/Beef Skewers</div>
+        <div class="meal-rec-pacing">👫 <strong>Pacing:</strong> Share 1 bowl of Suanlafen and small skewers as you walk toward Hongyadong.</div>
+        <div class="meal-rec-vibe">✨ <em>Everything is fast walk-up counter service.</em></div>
+        
+      </div>
+    </div>
+                </div>
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">07:30 PM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Photo Spot</span></div>
+                  <div class="t-title">Hongyadong Neon Cliff Village & Qiansimen Bridge <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Hongyadong%20Chongqing" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Enter at the top (11F road level) and take escalators down to 1F river level, then walk onto Qiansimen Bridge for the iconic Spirited Away neon reflection.</div>
+                  <div class="t-tip">📸 Lights turn on ~7:00 PM and switch off at 11:00 PM. Skip the paid 'VIP fast-pass' touts outside — entry is 100% free!</div>
+                  
+                </div>
+              
+            </div>
+          </div>
+        </div>
+        
+        <div class="day-container " id="day-view-4">
+          <div class="day-hero">
+            <div class="hero-top-row">
+              <span class="hero-day-tag chongqing">Day 5 • 8D Vertical City</span>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Chongqing</span>
+            </div>
+            <div class="hero-heading">Liziba Building Train ➔ Testbed 2 Cafes ➔ Yangtze Cableway & Hotpot</div>
+            <div class="hero-meta-badges">
+              <span class="meta-badge">🌡️ 15°C–22°C • River Breeze</span>
+              <span class="meta-badge">👟 14,000 steps • Hilly walkways</span>
+              <span class="meta-badge">🥢 2 Food &amp; Coffee Stops</span>
+            </div>
+          </div>
+
+          
+
+          <div class="summary-card">
+            <div class="summary-title">
+              <span>⚡ Today at a Glance</span>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Day 5</span>
+            </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">09:30 AM</span>
+                <span class="summary-text">Liziba Monorail (train passes straight through a 19-story building!) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Liziba%20Station%20Chongqing" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">11:00 AM</span>
+                <span class="summary-text">Eling Park & Testbed 2 (hilltop artsy cafes & 360° city view) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Eling%20Testbed%202%20Chongqing" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">05:30 PM</span>
+                <span class="summary-text">Yangtze River Cableway sunset + Mountain City Cliff Trail + Nine-Grid Hotpot <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Yangtze%20River%20Cableway%20Chongqing" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+            <div class="summary-footer-box">
+              <div><strong>🏨 Hotel:</strong> Regent Chongqing (or Niccolo Chongqing IFS) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Regent%20Chongqing%20Jiangbeizui" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+              <div style="margin-top:4px;"><strong>☕ Coffee:</strong> Testbed 2 Rooftop Cafes ➔ Shancheng Alley</div>
+              <div style="margin-top:4px;"><strong>🥢 Food:</strong> Peijie Old Hotpot (or Pipayuan Cliff Hotpot)</div>
+            </div>
+            <button class="btn-expand-details" onclick="setDepthMode('detailed')">📖 Open Full Schedule &amp; Chinese Taxi Cards ▾</button>
+          </div>
+
+          <div class="section-box detail-section">
+            <div class="section-title"><span>🏨 Basecamp &amp; Chinese Taxi Card</span></div>
+            <div class="hotel-info-row">
+              <div class="hotel-icon">🏨</div>
+              <div style="flex:1;">
+                <div class="hotel-name">Regent Chongqing (or Niccolo Chongqing IFS)</div>
+                <div class="hotel-sub">Days 4–6 • 3 Nights • River Skyline Base</div>
+                <div class="hotel-addr">66 Jinshamen Road, Jiangbeizui CBD, Jiangbei District, Chongqing<br><span style="color:var(--text-muted); font-size:0.77rem;">10-min Didi across Qiansimen Bridge to Jiefangbei & Hongyadong</span></div>
+                <div class="hotel-actions">
+                  <a class="hotel-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Regent%20Chongqing%20Jiangbeizui" target="_blank" rel="noopener">🧭 Open in Maps ↗</a>
+                  <a class="hotel-action-btn tel-btn" href="tel:+862389088888">📞 +86-23-8908-8888</a>
+                </div>
+              </div>
+            </div>
+            <div class="taxi-flashcard">
+              <div class="taxi-label">🚕 Show Didi / Taxi Driver:</div>
+              <div class="taxi-text">「请带我去：重庆市江北区江北嘴金沙门路66号（重庆丽晶酒店）」</div>
+            </div>
+          </div>
+
+          <div class="section-box detail-section">
+            <div class="section-title"><span>⏱️ Step-by-Step Schedule</span></div>
+            <div class="timeline">
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">09:30 AM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Photo Spot</span></div>
+                  <div class="t-title">Liziba Station Monorail Observation Deck <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Liziba%20Station%20Chongqing" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Watch Line 2 monorail trains glide directly into the 6th floor of a residential apartment building every 3 minutes. Ride Line 2 one stop for the onboard POV too!</div>
+                  <div class="t-tip">💡 Ride Line 2 UP the hill afterwards to Eling so you avoid climbing stairs!</div>
+                  
+                </div>
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">11:00 AM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Coffee & Walk</span></div>
+                  <div class="t-title">Eling Testbed 2 Creative Park & Mountain City Trail <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Eling%20Testbed%202%20Chongqing" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Former banknote printing factory turned into cliffside cafes, indie galleries, and movie filming spots overlooking the Jialing River.</div>
+                  
+                  <div class="food-block-wrap">
+      <div class="meal-rec-card theme-coffee">
+        <div class="meal-rec-header">
+          <span class="meal-rec-badge theme-coffee">☕ Cliffside View</span>
+          <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Shancheng%20Alley%20Chongqing" target="_blank" rel="noopener">📍 Maps ↗</a>
+        </div>
+        <div class="meal-rec-name">Testbed 2 Rooftop Cafes ➔ Shancheng Alley <span class="rec-jp">(鹅岭二厂文创公园)</span></div>
+        <div class="meal-rec-dish">🥢 <strong>Order:</strong> Iced Osmanthus Latte + Chongqing Xiao Mian (spicy/savory breakfast noodles)</div>
+        <div class="meal-rec-pacing">👫 <strong>Pacing:</strong> Walk downhill from Eling through Mountain City Trail (Shancheng Alley) — zero uphill sweat!</div>
+        <div class="meal-rec-vibe">✨ <em>Shancheng Alley hugs the historic cliff edge with lanterns and tea stalls.</em></div>
+        
+      </div>
+    </div>
+                </div>
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">05:30 PM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Highlight & Dinner</span></div>
+                  <div class="t-title">Yangtze River Cableway ➔ Chongqing Hotpot <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Yangtze%20River%20Cableway%20Chongqing" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Glide across the Yangtze River in a vintage aerial tram as the city lights ignite below, followed by Chongqing's famous bubbling hotpot.</div>
+                  
+                  <div class="food-block-wrap">
+      <div class="meal-rec-card theme-savory">
+        <div class="meal-rec-header">
+          <span class="meal-rec-badge theme-savory">🔥 Iconic Dinner</span>
+          <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Jiefangbei%20Chongqing" target="_blank" rel="noopener">📍 Maps ↗</a>
+        </div>
+        <div class="meal-rec-name">Peijie Old Hotpot (or Pipayuan Cliff Hotpot) <span class="rec-jp">(珮姐老火锅 / 枇杷园)</span></div>
+        <div class="meal-rec-dish">🥢 <strong>Order:</strong> Yuan-Yang half/half pot, tripe (Mao Du), tender beef, crispy fried pork (Xiao Su Rou), lotus root</div>
+        <div class="meal-rec-pacing">👫 <strong>Pacing:</strong> Reserve queue number remotely via WeChat/Dianping or go at 5:30 PM before peak rush.</div>
+        <div class="meal-rec-vibe">✨ <em>Peijie is beloved by locals; Pipayuan is the Guinness-record hillside hotpot village lit up like a glowing mountain.</em></div>
+        
+      </div>
+    </div>
+                </div>
+              
+            </div>
+          </div>
+        </div>
+        
+        <div class="day-container " id="day-view-5">
+          <div class="day-hero">
+            <div class="hero-top-row">
+              <span class="hero-day-tag chongqing">Day 6 • Alleys & River</span>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Chongqing</span>
+            </div>
+            <div class="hero-heading">Ciqikou Ancient Town ➔ Guanyinqiao Coffee & Shopping ➔ Two-Rivers Cruise</div>
+            <div class="hero-meta-badges">
+              <span class="meta-badge">🌡️ 15°C–22°C • Evening Boat</span>
+              <span class="meta-badge">👟 12,000 steps • Relaxed pace</span>
+              <span class="meta-badge">🥢 2 Food &amp; Coffee Stops</span>
+            </div>
+          </div>
+
+          
+
+          <div class="summary-card">
+            <div class="summary-title">
+              <span>⚡ Today at a Glance</span>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Day 6</span>
+            </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">10:00 AM</span>
+                <span class="summary-text">Ciqikou Ancient Town cobblestone lanes & handmade麻花 twists <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Ciqikou%20Ancient%20Town%20Chongqing" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">02:30 PM</span>
+                <span class="summary-text">Beicang Cultural Park & Guanyinqiao (trendy boutiques & cafes) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Guanyinqiao%20Chongqing" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">07:30 PM</span>
+                <span class="summary-text">Two-Rivers Night Cruise (Chaotianmen) + Jianghu-style Roasted Fish <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Chaotianmen%20Dock%20Chongqing" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+            <div class="summary-footer-box">
+              <div><strong>🏨 Hotel:</strong> Regent Chongqing (or Niccolo Chongqing IFS) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Regent%20Chongqing%20Jiangbeizui" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+              <div style="margin-top:4px;"><strong>☕ Coffee:</strong> Beicang Library & Roastery Cafes</div>
+              <div style="margin-top:4px;"><strong>🥢 Food:</strong> Yangji Longfu or Wanzhou Roasted Fish</div>
+            </div>
+            <button class="btn-expand-details" onclick="setDepthMode('detailed')">📖 Open Full Schedule &amp; Chinese Taxi Cards ▾</button>
+          </div>
+
+          <div class="section-box detail-section">
+            <div class="section-title"><span>🏨 Basecamp &amp; Chinese Taxi Card</span></div>
+            <div class="hotel-info-row">
+              <div class="hotel-icon">🏨</div>
+              <div style="flex:1;">
+                <div class="hotel-name">Regent Chongqing (or Niccolo Chongqing IFS)</div>
+                <div class="hotel-sub">Days 4–6 • 3 Nights • River Skyline Base</div>
+                <div class="hotel-addr">66 Jinshamen Road, Jiangbeizui CBD, Jiangbei District, Chongqing<br><span style="color:var(--text-muted); font-size:0.77rem;">10-min Didi across Qiansimen Bridge to Jiefangbei & Hongyadong</span></div>
+                <div class="hotel-actions">
+                  <a class="hotel-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Regent%20Chongqing%20Jiangbeizui" target="_blank" rel="noopener">🧭 Open in Maps ↗</a>
+                  <a class="hotel-action-btn tel-btn" href="tel:+862389088888">📞 +86-23-8908-8888</a>
+                </div>
+              </div>
+            </div>
+            <div class="taxi-flashcard">
+              <div class="taxi-label">🚕 Show Didi / Taxi Driver:</div>
+              <div class="taxi-text">「请带我去：重庆市江北区江北嘴金沙门路66号（重庆丽晶酒店）」</div>
+            </div>
+          </div>
+
+          <div class="section-box detail-section">
+            <div class="section-title"><span>⏱️ Step-by-Step Schedule</span></div>
+            <div class="timeline">
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">10:00 AM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Sightseeing</span></div>
+                  <div class="t-title">Ciqikou Ancient Town (Porcelain Port) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Ciqikou%20Ancient%20Town%20Chongqing" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Ming & Qing dynasty riverside village with wooden teahouses, artisan shops, and street snacks. Duck into the quiet side alleys up the hill away from the main street.</div>
+                  <div class="t-tip">🛍️ Try fresh-fried Chen Mahua (crispy twisted dough snacks) — sweet or savory.</div>
+                  
+                </div>
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">02:30 PM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Coffee & Chill</span></div>
+                  <div class="t-title">Beicang Cultural Park & Guanyinqiao District <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Guanyinqiao%20Chongqing" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Chongqing's trendiest young fashion & cafe quarter — tree-lined alleyways packed with independent coffee roasters, dessert bars, and boutiques.</div>
+                  
+                  <div class="food-block-wrap">
+      <div class="meal-rec-card theme-coffee">
+        <div class="meal-rec-header">
+          <span class="meal-rec-badge theme-coffee">🍰 Afternoon Break</span>
+          <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Guanyinqiao%20Chongqing" target="_blank" rel="noopener">📍 Maps ↗</a>
+        </div>
+        <div class="meal-rec-name">Beicang Library & Roastery Cafes <span class="rec-jp">(北仓文创街区)</span></div>
+        <div class="meal-rec-dish">🥢 <strong>Order:</strong> Pour-over Yunnan single-origin coffee + Basque cheesecake</div>
+        <div class="meal-rec-pacing">👫 <strong>Pacing:</strong> Rest feet for 1.5 hours before your night cruise.</div>
+        <div class="meal-rec-vibe">✨ <em>Way calmer than Jiefangbei — locals come here for weekend brunch and coffee.</em></div>
+        
+      </div>
+    </div>
+                </div>
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">07:30 PM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Cruise & Dinner</span></div>
+                  <div class="t-title">Two-Rivers Night Cruise + Chongqing Jianghu Cuisine <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Chaotianmen%20Dock%20Chongqing" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">45-minute open-deck boat ride where the green Jialing River meets the golden Yangtze, passing Hongyadong and Raffles City from the water.</div>
+                  
+                  <div class="food-block-wrap">
+      <div class="meal-rec-card theme-savory">
+        <div class="meal-rec-header">
+          <span class="meal-rec-badge theme-savory">🐟 Riverfront Feast</span>
+          <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Jiefangbei%20Chongqing" target="_blank" rel="noopener">📍 Maps ↗</a>
+        </div>
+        <div class="meal-rec-name">Yangji Longfu or Wanzhou Roasted Fish <span class="rec-jp">(杨记隆府 / 万州烤鱼)</span></div>
+        <div class="meal-rec-dish">🥢 <strong>Order:</strong> Whole crispy roasted river fish in pickled-pepper or garlic broth, giant sesame rice ball (Qingguo), spicy chicken</div>
+        <div class="meal-rec-pacing">👫 <strong>Pacing:</strong> Garlic-broth roasted fish is a zero-stress crowd-pleaser if you want a break from mala heat.</div>
+        <div class="meal-rec-vibe">✨ <em>Great lively atmosphere to cap off your 3 nights in Chongqing.</em></div>
+        
+      </div>
+    </div>
+                </div>
+              
+            </div>
+          </div>
+        </div>
+        
+        <div class="day-container " id="day-view-6">
+          <div class="day-hero">
+            <div class="hero-top-row">
+              <span class="hero-day-tag zhangjiajie">Day 7 • Avatar Arrival</span>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Zhangjiajie</span>
+            </div>
+            <div class="hero-heading">Bullet Train to Zhangjiajie ➔ Glass Bridge / 72 Strange Buildings</div>
+            <div class="hero-meta-badges">
+              <span class="meta-badge">🌡️ 12°C–19°C • Mountain Air</span>
+              <span class="meta-badge">👟 10,000 steps • Scenic warm-up</span>
+              <span class="meta-badge">🥢 1 Food &amp; Coffee Stops</span>
+            </div>
+          </div>
+
+          <div class="luggage-banner">🚅 <strong>Mountain Transfer:</strong> High-speed train Chongqing ➔ Zhangjiajie West (~2 hrs). Book a Didi (~35 min, ~¥80) straight to your Wulingyuan East Gate hotel.</div>
+
+          <div class="summary-card">
+            <div class="summary-title">
+              <span>⚡ Today at a Glance</span>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Day 7</span>
+            </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">10:00 AM</span>
+                <span class="summary-text">Bullet train Chongqing ➔ Zhangjiajie West (~2 hrs) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Zhangjiajie%20West%20Railway%20Station" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">02:30 PM</span>
+                <span class="summary-text">Zhangjiajie Grand Canyon Glass Bridge (OR chill Baofeng Lake boat) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Zhangjiajie%20Grand%20Canyon%20Glass%20Bridge" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">07:00 PM</span>
+                <span class="summary-text">72 Strange Buildings (72 Qilou) illuminated stilt-house night market <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=72%20Strange%20Buildings%20Zhangjiajie" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+            <div class="summary-footer-box">
+              <div><strong>🏨 Hotel:</strong> Pullman Zhangjiajie (Wulingyuan East Gate) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Pullman%20Zhangjiajie%20Hotel%20Wulingyuan" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+              
+              <div style="margin-top:4px;"><strong>🥢 Food:</strong> Tujia Sanxiaguo (Three-Pot Stew) & Street Snacks</div>
+            </div>
+            <button class="btn-expand-details" onclick="setDepthMode('detailed')">📖 Open Full Schedule &amp; Chinese Taxi Cards ▾</button>
+          </div>
+
+          <div class="section-box detail-section">
+            <div class="section-title"><span>🏨 Basecamp &amp; Chinese Taxi Card</span></div>
+            <div class="hotel-info-row">
+              <div class="hotel-icon">🏨</div>
+              <div style="flex:1;">
+                <div class="hotel-name">Pullman Zhangjiajie (Wulingyuan East Gate)</div>
+                <div class="hotel-sub">Days 7–9 • 3 Nights • Avatar Park Base</div>
+                <div class="hotel-addr">Gaoyun Road, Wulingyuan District, Zhangjiajie 427400<br><span style="color:var(--text-muted); font-size:0.77rem;">5-min Didi to Zhangjiajie National Forest Park East Gate</span></div>
+                <div class="hotel-actions">
+                  <a class="hotel-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Pullman%20Zhangjiajie%20Hotel%20Wulingyuan" target="_blank" rel="noopener">🧭 Open in Maps ↗</a>
+                  <a class="hotel-action-btn tel-btn" href="tel:+867448888888">📞 +86-744-888-8888</a>
+                </div>
+              </div>
+            </div>
+            <div class="taxi-flashcard">
+              <div class="taxi-label">🚕 Show Didi / Taxi Driver:</div>
+              <div class="taxi-text">「请带我去：张家界市武陵源区高云路（张家界京武铂尔曼酒店）」</div>
+            </div>
+          </div>
+
+          <div class="section-box detail-section">
+            <div class="section-title"><span>⏱️ Step-by-Step Schedule</span></div>
+            <div class="timeline">
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">10:00 AM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Transit</span></div>
+                  <div class="t-title">High-Speed Rail: Chongqing ➔ Zhangjiajie West <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Zhangjiajie%20West%20Railway%20Station" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Scenic karst tunnel ride into Hunan province. Check into Pullman Zhangjiajie in Wulingyuan right next to the National Park East Gate.</div>
+                  
+                  
+                </div>
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">02:30 PM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Sightseeing</span></div>
+                  <div class="t-title">Option A: Grand Canyon Glass Bridge • Option B: Baofeng Lake <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Zhangjiajie%20Grand%20Canyon%20Glass%20Bridge" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">If you love thrills, walk the 430m transparent Glass Bridge spanning a 300m canyon (plus optional zip-line/slide!). Prefer chill? Cruise emerald Baofeng Lake framed by karst peaks.</div>
+                  <div class="t-tip">🎟️ Book Glass Bridge B-Route tickets on Trip.com beforehand with your passport.</div>
+                  
+                </div>
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">07:00 PM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Night Spot & Dinner</span></div>
+                  <div class="t-title">72 Strange Buildings (72 Qilou) & Tujia Night Feast <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=72%20Strange%20Buildings%20Zhangjiajie" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">A 109-meter-tall illuminated Tujia stilt-house tower that looks straight out of a fantasy movie, packed with street food and folk performances.</div>
+                  
+                  <div class="food-block-wrap">
+      <div class="meal-rec-card theme-savory">
+        <div class="meal-rec-header">
+          <span class="meal-rec-badge theme-savory">🍲 Hunan Specialty</span>
+          <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Wulingyuan%20District%20Zhangjiajie" target="_blank" rel="noopener">📍 Maps ↗</a>
+        </div>
+        <div class="meal-rec-name">Tujia Sanxiaguo (Three-Pot Stew) & Street Snacks <span class="rec-jp">(土家三下锅)</span></div>
+        <div class="meal-rec-dish">🥢 <strong>Order:</strong> Smoked bacon & pork rib dry-pot (Sanxiaguo), mugwort sticky rice cakes, grilled corn</div>
+        <div class="meal-rec-pacing">👫 <strong>Pacing:</strong> Ask for 'Wei La' (微辣 — mild spicy) so Hunan chilies don't overwhelm.</div>
+        <div class="meal-rec-vibe">✨ <em>Save energy & sleep by 10:00 PM — tomorrow is the big Avatar Park day!</em></div>
+        
+      </div>
+    </div>
+                </div>
+              
+            </div>
+          </div>
+        </div>
+        
+        <div class="day-container " id="day-view-7">
+          <div class="day-hero">
+            <div class="hero-top-row">
+              <span class="hero-day-tag zhangjiajie">Day 8 • Avatar Mountains</span>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Zhangjiajie</span>
+            </div>
+            <div class="hero-heading">Bailong Glass Elevator ➔ Hallelujah Mountain ➔ Tianzi Cable Car</div>
+            <div class="hero-meta-badges">
+              <span class="meta-badge">🌡️ 10°C–17°C • Bring Light Jacket</span>
+              <span class="meta-badge">👟 16,500 steps • Grip sneakers</span>
+              <span class="meta-badge">🥢 1 Food &amp; Coffee Stops</span>
+            </div>
+          </div>
+
+          
+
+          <div class="summary-card">
+            <div class="summary-title">
+              <span>⚡ Today at a Glance</span>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Day 8</span>
+            </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">07:45 AM</span>
+                <span class="summary-text">Enter Wulingyuan East Gate ➔ Bailong Elevator (326m outdoor cliff lift) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Bailong%20Elevator%20Zhangjiajie" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">09:30 AM</span>
+                <span class="summary-text">Yuanjiajie Scenic Area (Avatar Hallelujah Mountain & First Bridge) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Yuanjiajie%20Zhangjiajie" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">01:30 PM</span>
+                <span class="summary-text">Tianzi Mountain peaks ➔ Cable Car down ➔ Ten-Mile Gallery <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Tianzi%20Mountain%20Cableway%20Zhangjiajie" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+            <div class="summary-footer-box">
+              <div><strong>🏨 Hotel:</strong> Pullman Zhangjiajie (Wulingyuan East Gate) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Pullman%20Zhangjiajie%20Hotel%20Wulingyuan" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+              
+              <div style="margin-top:4px;"><strong>🥢 Food:</strong> Wulingyuan Private Kitchen / Foot Massage</div>
+            </div>
+            <button class="btn-expand-details" onclick="setDepthMode('detailed')">📖 Open Full Schedule &amp; Chinese Taxi Cards ▾</button>
+          </div>
+
+          <div class="section-box detail-section">
+            <div class="section-title"><span>🏨 Basecamp &amp; Chinese Taxi Card</span></div>
+            <div class="hotel-info-row">
+              <div class="hotel-icon">🏨</div>
+              <div style="flex:1;">
+                <div class="hotel-name">Pullman Zhangjiajie (Wulingyuan East Gate)</div>
+                <div class="hotel-sub">Days 7–9 • 3 Nights • Avatar Park Base</div>
+                <div class="hotel-addr">Gaoyun Road, Wulingyuan District, Zhangjiajie 427400<br><span style="color:var(--text-muted); font-size:0.77rem;">5-min Didi to Zhangjiajie National Forest Park East Gate</span></div>
+                <div class="hotel-actions">
+                  <a class="hotel-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Pullman%20Zhangjiajie%20Hotel%20Wulingyuan" target="_blank" rel="noopener">🧭 Open in Maps ↗</a>
+                  <a class="hotel-action-btn tel-btn" href="tel:+867448888888">📞 +86-744-888-8888</a>
+                </div>
+              </div>
+            </div>
+            <div class="taxi-flashcard">
+              <div class="taxi-label">🚕 Show Didi / Taxi Driver:</div>
+              <div class="taxi-text">「请带我去：张家界市武陵源区高云路（张家界京武铂尔曼酒店）」</div>
+            </div>
+          </div>
+
+          <div class="section-box detail-section">
+            <div class="section-title"><span>⏱️ Step-by-Step Schedule</span></div>
+            <div class="timeline">
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">07:45 AM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Highlight</span></div>
+                  <div class="t-title">Wulingyuan East Gate ➔ Bailong Outdoor Glass Elevator <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Bailong%20Elevator%20Zhangjiajie" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Ride the park shuttle bus straight to Bailong Elevator — shoots 326 meters up the sheer sandstone cliff face in 66 seconds!</div>
+                  <div class="t-tip">🚀 Stand right against the glass side as it exits the rock shaft for the jaw-drop reveal.</div>
+                  
+                </div>
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">09:30 AM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Photo Spot</span></div>
+                  <div class="t-title">Yuanjiajie: Avatar 'Hallelujah Mountain' & Enchanting Terrace <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Yuanjiajie%20Zhangjiajie" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Flat cliffside boardwalks linking the exact floating-pillar formations that inspired Pandora in Avatar, including the natural stone 'First Bridge Under Heaven'.</div>
+                  <div class="t-tip">☕ Grab hot coffee & snacks at the cliffside terrace stalls before taking the park bus to Tianzi Mountain.</div>
+                  
+                </div>
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">01:30 PM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Scenic Descent</span></div>
+                  <div class="t-title">Tianzi Mountain Peaks ➔ Cable Car ➔ Ten-Mile Gallery <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Tianzi%20Mountain%20Cableway%20Zhangjiajie" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Panoramic sea of thousands of sandstone spires from Imperial Brush Peak, then ride the Tianzi Cable Car down and hop on the mini-train through Ten-Mile Gallery.</div>
+                  
+                  <div class="food-block-wrap">
+      <div class="meal-rec-card theme-savory">
+        <div class="meal-rec-header">
+          <span class="meal-rec-badge theme-savory">🥢 Recovery Dinner</span>
+          <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Wulingyuan%20District%20Zhangjiajie" target="_blank" rel="noopener">📍 Maps ↗</a>
+        </div>
+        <div class="meal-rec-name">Wulingyuan Private Kitchen / Foot Massage <span class="rec-jp">(武陵源湘菜馆 + 足疗)</span></div>
+        <div class="meal-rec-dish">🥢 <strong>Order:</strong> Steamed fish head with chopped red & yellow peppers (Duo Jiao Yu Tou), stir-fried mountain fern, garlic bok choy</div>
+        <div class="meal-rec-pacing">👫 <strong>Pacing:</strong> Pair dinner with a 60-min Chinese herbal foot & leg massage right near Pullman — essential after 16k steps!</div>
+        <div class="meal-rec-vibe">✨ <em>Fish head with chopped peppers is Hunan's #1 iconic dish — savory, tangy, and addictive.</em></div>
+        
+      </div>
+    </div>
+                </div>
+              
+            </div>
+          </div>
+        </div>
+        
+        <div class="day-container " id="day-view-8">
+          <div class="day-hero">
+            <div class="hero-top-row">
+              <span class="hero-day-tag zhangjiajie">Day 9 • Heaven's Gate</span>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Zhangjiajie</span>
+            </div>
+            <div class="hero-heading">World's Longest Cable Car ➔ Glass Skywalk ➔ 999 Steps Heaven's Gate</div>
+            <div class="hero-meta-badges">
+              <span class="meta-badge">🌡️ 9°C–16°C • Windbreaker Recommended</span>
+              <span class="meta-badge">👟 12,500 steps • Downhill Route A</span>
+              <span class="meta-badge">🥢 1 Food &amp; Coffee Stops</span>
+            </div>
+          </div>
+
+          
+
+          <div class="summary-card">
+            <div class="summary-title">
+              <span>⚡ Today at a Glance</span>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Day 9</span>
+            </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">08:30 AM</span>
+                <span class="summary-text">Tianmen Mountain Cableway (Line A: 28-min flight straight from city!) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Tianmen%20Mountain%20Cableway%20Station" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">10:00 AM</span>
+                <span class="summary-text">West Line Glass Skywalk + Guigu Cliff Plank Road + Suspension Bridge <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Tianmen%20Mountain%20Glass%20Skywalk" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">01:00 PM</span>
+                <span class="summary-text">Trans-mountain escalators down to Heaven's Gate Arch & 999 Steps <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Tianmen%20Cave%20Zhangjiajie" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+            <div class="summary-footer-box">
+              <div><strong>🏨 Hotel:</strong> Pullman Zhangjiajie (Wulingyuan East Gate) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Pullman%20Zhangjiajie%20Hotel%20Wulingyuan" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+              
+              <div style="margin-top:4px;"><strong>🥢 Food:</strong> Fu Zheng Yi Three-Pot or City Hunan Bistro</div>
+            </div>
+            <button class="btn-expand-details" onclick="setDepthMode('detailed')">📖 Open Full Schedule &amp; Chinese Taxi Cards ▾</button>
+          </div>
+
+          <div class="section-box detail-section">
+            <div class="section-title"><span>🏨 Basecamp &amp; Chinese Taxi Card</span></div>
+            <div class="hotel-info-row">
+              <div class="hotel-icon">🏨</div>
+              <div style="flex:1;">
+                <div class="hotel-name">Pullman Zhangjiajie (Wulingyuan East Gate)</div>
+                <div class="hotel-sub">Days 7–9 • 3 Nights • Avatar Park Base</div>
+                <div class="hotel-addr">Gaoyun Road, Wulingyuan District, Zhangjiajie 427400<br><span style="color:var(--text-muted); font-size:0.77rem;">5-min Didi to Zhangjiajie National Forest Park East Gate</span></div>
+                <div class="hotel-actions">
+                  <a class="hotel-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Pullman%20Zhangjiajie%20Hotel%20Wulingyuan" target="_blank" rel="noopener">🧭 Open in Maps ↗</a>
+                  <a class="hotel-action-btn tel-btn" href="tel:+867448888888">📞 +86-744-888-8888</a>
+                </div>
+              </div>
+            </div>
+            <div class="taxi-flashcard">
+              <div class="taxi-label">🚕 Show Didi / Taxi Driver:</div>
+              <div class="taxi-text">「请带我去：张家界市武陵源区高云路（张家界京武铂尔曼酒店）」</div>
+            </div>
+          </div>
+
+          <div class="section-box detail-section">
+            <div class="section-title"><span>⏱️ Step-by-Step Schedule</span></div>
+            <div class="timeline">
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">08:30 AM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Highlight</span></div>
+                  <div class="t-title">Book 'Line A' Ticket: Longest Cable Car Up, Express Down <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Tianmen%20Mountain%20Cableway%20Station" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Always choose Route A (Line A): ride the 7.5km cable car straight up from Zhangjiajie city over 99 winding hairpin bends to the summit!</div>
+                  <div class="t-tip">🎟️ Book Line A 7 days ahead on Trip.com. Store big luggage at the cableway station locker if switching hotels, or keep Wulingyuan base.</div>
+                  
+                </div>
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">10:00 AM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Thrill Walk</span></div>
+                  <div class="t-title">Glass Skywalk & Cliffside Plank Road <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Tianmen%20Mountain%20Glass%20Skywalk" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Walk along a transparent glass ledge bolted 1,400m up the vertical cliff face, then continue along the breathtaking Guigu cliff path.</div>
+                  
+                  
+                </div>
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">01:00 PM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Iconic Finish</span></div>
+                  <div class="t-title">Heaven's Gate Natural Arch & 999 Steps Descent <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Tianmen%20Cave%20Zhangjiajie" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Take 7 consecutive cliff-tunnel escalators down to stand inside the giant 131m natural mountain hole, then walk (or ride the lower escalator) down the famous 999 steps.</div>
+                  
+                  <div class="food-block-wrap">
+      <div class="meal-rec-card theme-savory">
+        <div class="meal-rec-header">
+          <span class="meal-rec-badge theme-savory">🥂 Farewell Dinner</span>
+          <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Zhangjiajie%20City%20Center" target="_blank" rel="noopener">📍 Maps ↗</a>
+        </div>
+        <div class="meal-rec-name">Fu Zheng Yi Three-Pot or City Hunan Bistro <span class="rec-jp">(富正毅三下锅)</span></div>
+        <div class="meal-rec-dish">🥢 <strong>Order:</strong> Braised pork belly (Chairman Mao style Hongshaorou), dry-pot beef, cold cucumber salad, fresh fruit tea (Chayan Yuese!)</div>
+        <div class="meal-rec-pacing">👫 <strong>Pacing:</strong> Don't miss Hunan's cult-favorite milk tea chain 'Chayan Yuese' (茶颜悦色) — order Orchid Latte (Youlan Latte)!</div>
+        <div class="meal-rec-vibe">✨ <em>Chayan Yuese is only found in Hunan (Changsha/Zhangjiajie) — locals queue 30 mins for it, worth every sip.</em></div>
+        
+      </div>
+    </div>
+                </div>
+              
+            </div>
+          </div>
+        </div>
+        
+        <div class="day-container " id="day-view-9">
+          <div class="day-hero">
+            <div class="hero-top-row">
+              <span class="hero-day-tag zhangjiajie">Day 10 • Homeward</span>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Departure</span>
+            </div>
+            <div class="hero-heading">Morning Chayan Yuese Tea & Souvenirs ➔ Fly Home to Phnom Penh</div>
+            <div class="hero-meta-badges">
+              <span class="meta-badge">🌡️ Smooth Transit Day</span>
+              <span class="meta-badge">👟 5,000 steps • Travel comfort</span>
+              <span class="meta-badge">🥢 0 Food &amp; Coffee Stops</span>
+            </div>
+          </div>
+
+          <div class="luggage-banner">✈️ <strong>Departure Options:</strong> Fly <strong>Zhangjiajie (DYG) ➔ Changsha / Guangzhou / Chengdu ➔ Phnom Penh (PNH)</strong>, OR take a 2.5h bullet train from Zhangjiajie West to Changsha South (CSX) for direct PNH connections.</div>
+
+          <div class="summary-card">
+            <div class="summary-title">
+              <span>⚡ Today at a Glance</span>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Day 10</span>
+            </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">09:30 AM</span>
+                <span class="summary-text">Relaxed breakfast, pack bags & final Chayan Yuese milk tea <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Zhangjiajie%20Hehua%20International%20Airport" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+              <div class="summary-item">
+                <span class="summary-time">Afternoon</span>
+                <span class="summary-text">Fly Zhangjiajie / Changsha ➔ Phnom Penh (PNH) 🏠 <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Phnom%20Penh%20International%20Airport" target="_blank" rel="noopener">📍 Maps ↗</a></span>
+              </div>
+            
+            <div class="summary-footer-box">
+              <div><strong>🏨 Hotel:</strong> Pullman Zhangjiajie (Wulingyuan East Gate) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Pullman%20Zhangjiajie%20Hotel%20Wulingyuan" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+              
+              
+            </div>
+            <button class="btn-expand-details" onclick="setDepthMode('detailed')">📖 Open Full Schedule &amp; Chinese Taxi Cards ▾</button>
+          </div>
+
+          <div class="section-box detail-section">
+            <div class="section-title"><span>🏨 Basecamp &amp; Chinese Taxi Card</span></div>
+            <div class="hotel-info-row">
+              <div class="hotel-icon">🏨</div>
+              <div style="flex:1;">
+                <div class="hotel-name">Pullman Zhangjiajie (Wulingyuan East Gate)</div>
+                <div class="hotel-sub">Days 7–9 • 3 Nights • Avatar Park Base</div>
+                <div class="hotel-addr">Gaoyun Road, Wulingyuan District, Zhangjiajie 427400<br><span style="color:var(--text-muted); font-size:0.77rem;">5-min Didi to Zhangjiajie National Forest Park East Gate</span></div>
+                <div class="hotel-actions">
+                  <a class="hotel-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Pullman%20Zhangjiajie%20Hotel%20Wulingyuan" target="_blank" rel="noopener">🧭 Open in Maps ↗</a>
+                  <a class="hotel-action-btn tel-btn" href="tel:+867448888888">📞 +86-744-888-8888</a>
+                </div>
+              </div>
+            </div>
+            <div class="taxi-flashcard">
+              <div class="taxi-label">🚕 Show Didi / Taxi Driver:</div>
+              <div class="taxi-text">「请带我去：张家界市武陵源区高云路（张家界京武铂尔曼酒店）」</div>
+            </div>
+          </div>
+
+          <div class="section-box detail-section">
+            <div class="section-title"><span>⏱️ Step-by-Step Schedule</span></div>
+            <div class="timeline">
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">09:30 AM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Chill & Pack</span></div>
+                  <div class="t-title">Slow Morning & Souvenir Wrap-Up <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Wulingyuan%20District%20Zhangjiajie" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Pack tea, vacuum-sealed Sichuan snacks, and Chengdu panda gifts. Grab one last cup of Chayan Yuese Orchid Latte before heading to the airport.</div>
+                  
+                  
+                </div>
+              
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time-badge">01:00 PM • <span style="text-transform:uppercase; font-size:0.7rem; color:var(--primary); font-weight:800;">Flight</span></div>
+                  <div class="t-title">Zhangjiajie (DYG) / Changsha (CSX) ➔ Phnom Penh (PNH) <a class="map-tag-btn" href="https://www.google.com/maps/search/?api=1&query=Phnom%20Penh%20International%20Airport" target="_blank" rel="noopener">📍 Maps ↗</a></div>
+                  <div class="t-desc">Clear departure security (remember: power banks MUST have clear mAh/Wh label & 3C/CCC mark on domestic China flights, and stay in carry-on!). Welcome home!</div>
+                  
+                  
+                </div>
+              
+            </div>
+          </div>
+        </div>
+        
+    </div>
+
+    <div id="all-days-view" style="display:none;">
+      <div class="section-box">
+        <div class="section-title"><span>🗺️ Full 10-Day China Overview</span></div>
+        
+          <div class="all-days-card" onclick="selectDay(0); switchMode('daily');">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+              <span class="hero-day-tag chengdu">Day 1 • Chengdu Arrival</span>
+              <span style="font-size:0.74rem; font-weight:700; color:var(--text-muted);">Chengdu</span>
+            </div>
+            <div style="font-weight:800; font-size:0.9rem; margin-bottom:4px;">Arrive Chengdu ➔ Taikoo Li Luxury Walk & First Sichuan Hotpot</div>
+            <div style="font-size:0.76rem; color:var(--text-muted);">🏨 The Temple House (or Niccolo Chengdu IFS)</div>
+          </div>
+        
+          <div class="all-days-card" onclick="selectDay(1); switchMode('daily');">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+              <span class="hero-day-tag chengdu">Day 2 • Pandas & Tea</span>
+              <span style="font-size:0.74rem; font-weight:700; color:var(--text-muted);">Chengdu</span>
+            </div>
+            <div style="font-weight:800; font-size:0.9rem; margin-bottom:4px;">Early AM Giant Pandas ➔ People's Park Tea ➔ Yulin Road Night Crawl</div>
+            <div style="font-size:0.76rem; color:var(--text-muted);">🏨 The Temple House (or Niccolo Chengdu IFS)</div>
+          </div>
+        
+          <div class="all-days-card" onclick="selectDay(2); switchMode('daily');">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+              <span class="hero-day-tag chengdu">Day 3 • Bronzes & Opera</span>
+              <span style="font-size:0.74rem; font-weight:700; color:var(--text-muted);">Chengdu</span>
+            </div>
+            <div style="font-weight:800; font-size:0.9rem; margin-bottom:4px;">Sanxingdui 3,000-Year Bronze Museum ➔ Afternoon Cafe ➔ Sichuan Opera</div>
+            <div style="font-size:0.76rem; color:var(--text-muted);">🏨 The Temple House (or Niccolo Chengdu IFS)</div>
+          </div>
+        
+          <div class="all-days-card" onclick="selectDay(3); switchMode('daily');">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+              <span class="hero-day-tag chongqing">Day 4 • Cyberpunk Arrival</span>
+              <span style="font-size:0.74rem; font-weight:700; color:var(--text-muted);">Chongqing</span>
+            </div>
+            <div style="font-weight:800; font-size:0.9rem; margin-bottom:4px;">Bullet Train to Chongqing ➔ Raffles City ➔ Hongyadong Cyberpunk Night</div>
+            <div style="font-size:0.76rem; color:var(--text-muted);">🏨 Regent Chongqing (or Niccolo Chongqing IFS)</div>
+          </div>
+        
+          <div class="all-days-card" onclick="selectDay(4); switchMode('daily');">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+              <span class="hero-day-tag chongqing">Day 5 • 8D Vertical City</span>
+              <span style="font-size:0.74rem; font-weight:700; color:var(--text-muted);">Chongqing</span>
+            </div>
+            <div style="font-weight:800; font-size:0.9rem; margin-bottom:4px;">Liziba Building Train ➔ Testbed 2 Cafes ➔ Yangtze Cableway & Hotpot</div>
+            <div style="font-size:0.76rem; color:var(--text-muted);">🏨 Regent Chongqing (or Niccolo Chongqing IFS)</div>
+          </div>
+        
+          <div class="all-days-card" onclick="selectDay(5); switchMode('daily');">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+              <span class="hero-day-tag chongqing">Day 6 • Alleys & River</span>
+              <span style="font-size:0.74rem; font-weight:700; color:var(--text-muted);">Chongqing</span>
+            </div>
+            <div style="font-weight:800; font-size:0.9rem; margin-bottom:4px;">Ciqikou Ancient Town ➔ Guanyinqiao Coffee & Shopping ➔ Two-Rivers Cruise</div>
+            <div style="font-size:0.76rem; color:var(--text-muted);">🏨 Regent Chongqing (or Niccolo Chongqing IFS)</div>
+          </div>
+        
+          <div class="all-days-card" onclick="selectDay(6); switchMode('daily');">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+              <span class="hero-day-tag zhangjiajie">Day 7 • Avatar Arrival</span>
+              <span style="font-size:0.74rem; font-weight:700; color:var(--text-muted);">Zhangjiajie</span>
+            </div>
+            <div style="font-weight:800; font-size:0.9rem; margin-bottom:4px;">Bullet Train to Zhangjiajie ➔ Glass Bridge / 72 Strange Buildings</div>
+            <div style="font-size:0.76rem; color:var(--text-muted);">🏨 Pullman Zhangjiajie (Wulingyuan East Gate)</div>
+          </div>
+        
+          <div class="all-days-card" onclick="selectDay(7); switchMode('daily');">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+              <span class="hero-day-tag zhangjiajie">Day 8 • Avatar Mountains</span>
+              <span style="font-size:0.74rem; font-weight:700; color:var(--text-muted);">Zhangjiajie</span>
+            </div>
+            <div style="font-weight:800; font-size:0.9rem; margin-bottom:4px;">Bailong Glass Elevator ➔ Hallelujah Mountain ➔ Tianzi Cable Car</div>
+            <div style="font-size:0.76rem; color:var(--text-muted);">🏨 Pullman Zhangjiajie (Wulingyuan East Gate)</div>
+          </div>
+        
+          <div class="all-days-card" onclick="selectDay(8); switchMode('daily');">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+              <span class="hero-day-tag zhangjiajie">Day 9 • Heaven's Gate</span>
+              <span style="font-size:0.74rem; font-weight:700; color:var(--text-muted);">Zhangjiajie</span>
+            </div>
+            <div style="font-weight:800; font-size:0.9rem; margin-bottom:4px;">World's Longest Cable Car ➔ Glass Skywalk ➔ 999 Steps Heaven's Gate</div>
+            <div style="font-size:0.76rem; color:var(--text-muted);">🏨 Pullman Zhangjiajie (Wulingyuan East Gate)</div>
+          </div>
+        
+          <div class="all-days-card" onclick="selectDay(9); switchMode('daily');">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+              <span class="hero-day-tag zhangjiajie">Day 10 • Homeward</span>
+              <span style="font-size:0.74rem; font-weight:700; color:var(--text-muted);">Departure</span>
+            </div>
+            <div style="font-weight:800; font-size:0.9rem; margin-bottom:4px;">Morning Chayan Yuese Tea & Souvenirs ➔ Fly Home to Phnom Penh</div>
+            <div style="font-size:0.76rem; color:var(--text-muted);">🏨 Pullman Zhangjiajie (Wulingyuan East Gate)</div>
+          </div>
+        
+      </div>
+    </div>
+
+    <div id="budget-view" style="display:none;">
+      <div class="section-box">
+        <div class="section-title"><span>💳 China Payment &amp; Survival Rules</span></div>
+        <div style="font-size:0.81rem; line-height:1.55; color:#374151;">
+          <p style="margin-bottom:8px;"><strong>1. Alipay + WeChat Pay (99% of Payments):</strong> Link your foreign Visa/Mastercard inside both apps before flying. Transactions <strong>under ¥200 (~$28) have ZERO 3% fee</strong>!</p>
+          <p style="margin-bottom:8px;"><strong>2. Built-in Didi &amp; Metro QR:</strong> Inside Alipay, use the <em>Didi Travel</em> mini-program (English UI) and enable <em>Transport</em> Metro QR codes for Chengdu &amp; Chongqing.</p>
+          <p style="margin-bottom:8px;"><strong>3. Zero-VPN Connectivity:</strong> Buy a Hong Kong/China roaming eSIM (Airalo / Trip.com / Nomad) — Google Maps, Telegram, Instagram &amp; WhatsApp work automatically.</p>
+          <p><strong>4. Passports = Train Tickets:</strong> High-speed trains require no paper ticket — just scan your physical passport at the automated station gates.</p>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-title"><span>💰 Estimated Budget (2 Pax, Excl. Flights)</span></div>
+        <table class="budget-table">
+          <thead>
+            <tr><th>Category</th><th>Notes</th><th style="text-align:right;">Est. Total (2 Pax)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>🏨 Hotels (9 Nights)</strong></td><td>3n Chengdu + 3n Chongqing + 3n Zhangjiajie (5★/4★)</td><td style="text-align:right; font-weight:700;">$1,100–$1,600</td></tr>
+            <tr><td><strong>🚅 Bullet Trains</strong></td><td>Chengdu ➔ Chongqing ➔ Zhangjiajie (First Class)</td><td style="text-align:right; font-weight:700;">~$180</td></tr>
+            <tr><td><strong>🎟️ Park &amp; Show Tickets</strong></td><td>Pandas, Sanxingdui, Forest Park, Tianmen A, Cruise, Opera</td><td style="text-align:right; font-weight:700;">~$380</td></tr>
+            <tr><td><strong>🥢 Food, Coffee &amp; Didi</strong></td><td>Hotpot, grazing, cafes, local taxis (~$90/day)</td><td style="text-align:right; font-weight:700;">~$900</td></tr>
+            <tr style="background:#f8fafc; font-weight:800;"><td colspan="2">ESTIMATED LAND COST (2 PAX)</td><td style="text-align:right; color:#059669;">~$2,560 – $3,060</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-box">
+        <div class="section-title"><span>✅ Pre-Trip Checklist</span></div>
+        
+          <label class="check-item">
+            <input type="checkbox" id="chk-0" onchange="saveCheck(0)">
+            <span>📱 Install & verify Alipay + WeChat Pay linked to foreign Visa/Mastercard BEFORE flying (<¥200/txn = 0% foreign card fee!)</span>
+          </label>
+        
+          <label class="check-item">
+            <input type="checkbox" id="chk-1" onchange="saveCheck(1)">
+            <span>📶 Buy Hong Kong/China Roaming eSIM (Airalo / Trip.com / Nomad) so Telegram, Instagram, Google Maps & WhatsApp work natively with NO VPN</span>
+          </label>
+        
+          <label class="check-item">
+            <input type="checkbox" id="chk-2" onchange="saveCheck(2)">
+            <span>🚄 Book High-Speed Rail tickets on Trip.com 14 days in advance using exact passport details (no paper ticket needed — scan passport at gate)</span>
+          </label>
+        
+          <label class="check-item">
+            <input type="checkbox" id="chk-3" onchange="saveCheck(3)">
+            <span>🐼 Book Chengdu Panda Base (7:30 AM slot), Sanxingdui Museum, Zhangjiajie Forest Park & Tianmen Mountain Line A on Trip.com 7 days prior</span>
+          </label>
+        
+          <label class="check-item">
+            <input type="checkbox" id="chk-4" onchange="saveCheck(4)">
+            <span>🗺️ Download Amap (Gaode Maps / 高德地图) or use Apple Maps inside China for pinpoint walking & metro routing</span>
+          </label>
+        
+          <label class="check-item">
+            <input type="checkbox" id="chk-5" onchange="saveCheck(5)">
+            <span>🔋 Pack power bank in CARRY-ON with clearly printed Wh/mAh label (Chinese domestic airport security confiscates unlabeled power banks!)</span>
+          </label>
+        
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const DATES = [{"dayNum":1,"weekday":"Chengdu","city":"chengdu"},{"dayNum":2,"weekday":"Chengdu","city":"chengdu"},{"dayNum":3,"weekday":"Chengdu","city":"chengdu"},{"dayNum":4,"weekday":"Chongqing","city":"chongqing"},{"dayNum":5,"weekday":"Chongqing","city":"chongqing"},{"dayNum":6,"weekday":"Chongqing","city":"chongqing"},{"dayNum":7,"weekday":"Zhangjiajie","city":"zhangjiajie"},{"dayNum":8,"weekday":"Zhangjiajie","city":"zhangjiajie"},{"dayNum":9,"weekday":"Zhangjiajie","city":"zhangjiajie"},{"dayNum":10,"weekday":"Departure","city":"zhangjiajie"}];
+    let currentDayIndex = 0;
+
+    function selectDay(idx) {
+      if (idx < 0 || idx >= DATES.length) return;
+      currentDayIndex = idx;
+      document.querySelectorAll('.day-container').forEach((el, i) => el.classList.toggle('active', i === idx));
+      document.querySelectorAll('.date-pill').forEach((el, i) => el.classList.toggle('active', i === idx));
+      document.getElementById('nav-display-title').textContent = 'Day ' + DATES[idx].dayNum + ': ' + DATES[idx].weekday;
+      const pill = document.getElementById('pill-' + idx);
+      if (pill) pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeDay(delta) {
+      selectDay(currentDayIndex + delta);
+    }
+
+    function switchMode(mode) {
+      document.getElementById('tab-daily').classList.toggle('active', mode === 'daily');
+      document.getElementById('tab-all').classList.toggle('active', mode === 'all');
+      document.getElementById('tab-budget').classList.toggle('active', mode === 'budget');
+      document.getElementById('daily-focus-view').style.display = (mode === 'daily') ? 'block' : 'none';
+      document.getElementById('sticky-nav-bar').style.display = (mode === 'daily') ? 'block' : 'none';
+      document.getElementById('all-days-view').style.display = (mode === 'all') ? 'block' : 'none';
+      document.getElementById('budget-view').style.display = (mode === 'budget') ? 'block' : 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setDepthMode(depth) {
+      document.body.classList.toggle('mode-summary', depth === 'summary');
+      document.body.classList.toggle('mode-detailed', depth === 'detailed');
+      document.getElementById('btn-depth-summary').classList.toggle('active', depth === 'summary');
+      document.getElementById('btn-depth-detail').classList.toggle('active', depth === 'detailed');
+      try { localStorage.setItem('china_trip_depth_v1', depth); } catch (e) {}
+    }
+
+    function saveCheck(i) {
+      try {
+        localStorage.setItem('china_chk_' + i, document.getElementById('chk-' + i).checked ? '1' : '0');
+      } catch (e) {}
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      selectDay(0);
+      try {
+        const saved = localStorage.getItem('china_trip_depth_v1') || 'detailed';
+        setDepthMode(saved);
+        6 && Array.from({length: 6}).forEach((_, i) => {
+          const v = localStorage.getItem('china_chk_' + i);
+          if (v === '1') document.getElementById('chk-' + i).checked = true;
+        });
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
